@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Reference implementation",
+    "time": "O(1) per operation",
+    "space": "O(n) storage",
+    "explanation": "Maintain front and back pointers; remove from front without shifting an array.",
+    "code": {
+      "JavaScript": "class Queue {\n  constructor(){this.front=this.back=null;}\n  enqueue(value){\n    const node={value,next:null};\n    if(this.back) this.back.next=node;\n    else this.front=node;\n    this.back=node;\n  }\n  dequeue(){\n    if(!this.front) return undefined;\n    const value=this.front.value;\n    this.front=this.front.next;\n    if(!this.front) this.back=null;\n    return value;\n  }\n}",
+      "TypeScript": "type QueueNode<T>={value:T;next:QueueNode<T>|null};\nclass Queue<T> {\n  private front:QueueNode<T>|null=null;\n  private back:QueueNode<T>|null=null;\n  enqueue(value:T):void {\n    const node:QueueNode<T>={value,next:null};\n    if(this.back) this.back.next=node;\n    else this.front=node;\n    this.back=node;\n  }\n  dequeue():T|undefined {\n    if(!this.front) return undefined;\n    const value=this.front.value;\n    this.front=this.front.next;\n    if(!this.front) this.back=null;\n    return value;\n  }\n}",
+      "Python": "from collections import deque\nclass Queue:\n    def __init__(self): self.items=deque()\n    def enqueue(self,x): self.items.append(x)\n    def dequeue(self): return self.items.popleft() if self.items else None"
+    }
+  }
+]

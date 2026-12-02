@@ -1,0 +1,24 @@
+[
+  {
+    "label": "Optimized",
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "Save successor before reversing the current reference.",
+    "code": {
+      "JavaScript": "function reverseList(head) {\n  let prev=null, curr=head;\n  while(curr){\n    const next=curr.next;\n    curr.next=prev;\n    prev=curr;\n    curr=next;\n  }\n  return prev;\n}",
+      "TypeScript": "function reverseList(head: ListNode | null): ListNode | null {\n  let prev: ListNode | null=null, curr=head;\n  while(curr){\n    const next=curr.next;\n    curr.next=prev;\n    prev=curr;\n    curr=next;\n  }\n  return prev;\n}",
+      "Python": "class Solution:\n    def reverseList(self,head):\n        prev,curr=None,head\n        while curr:\n            nxt=curr.next\n            curr.next=prev\n            prev,curr=curr,nxt\n        return prev"
+    }
+  },
+  {
+    "label": "Extra-space baseline",
+    "time": "O(n)",
+    "space": "O(n)",
+    "explanation": "Store node references and reconnect them in reverse order.",
+    "code": {
+      "JavaScript": "function reverseList(head) {\n  const nodes=[];\n  for(let p=head;p;p=p.next) nodes.push(p);\n  for(let i=nodes.length-1;i>0;i--) nodes[i].next=nodes[i-1];\n  if(nodes.length) nodes[0].next=null;\n  return nodes[nodes.length-1] || null;\n}",
+      "TypeScript": "function reverseList(head: ListNode | null): ListNode | null {\n  const nodes: ListNode[]=[];\n  for(let p=head;p;p=p.next) nodes.push(p);\n  for(let i=nodes.length-1;i>0;i--) nodes[i].next=nodes[i-1];\n  if(nodes.length) nodes[0].next=null;\n  return nodes[nodes.length-1] || null;\n}",
+      "Python": "class Solution:\n    def reverseList(self,head):\n        nodes=[]\n        while head:\n            nodes.append(head)\n            head=head.next\n        for i in range(len(nodes)-1,0,-1): nodes[i].next=nodes[i-1]\n        if nodes: nodes[0].next=None\n        return nodes[-1] if nodes else None"
+    }
+  }
+]

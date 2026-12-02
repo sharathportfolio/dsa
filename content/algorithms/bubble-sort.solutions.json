@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Reference implementation",
+    "time": "O(n²) worst",
+    "space": "O(1)",
+    "explanation": "Swap adjacent inversions; stop early if no swaps.",
+    "code": {
+      "JavaScript": "function bubbleSort(a){\n  for(let end=a.length-1;end>0;end--){\n    let changed=false;\n    for(let j=0;j<end;j++) if(a[j]>a[j+1]){\n      [a[j],a[j+1]]=[a[j+1],a[j]]; changed=true;\n    }\n    if(!changed) break;\n  }\n  return a;\n}",
+      "TypeScript": "function bubbleSort(a: number[]): number[] {\n  for(let end=a.length-1;end>0;end--){\n    let changed=false;\n    for(let j=0;j<end;j++) if(a[j]>a[j+1]){\n      [a[j],a[j+1]]=[a[j+1],a[j]]; changed=true;\n    }\n    if(!changed) break;\n  }\n  return a;\n}",
+      "Python": "def bubble_sort(a):\n    for end in range(len(a)-1,0,-1):\n        changed=False\n        for j in range(end):\n            if a[j]>a[j+1]:\n                a[j],a[j+1]=a[j+1],a[j]\n                changed=True\n        if not changed: break\n    return a"
+    }
+  }
+]

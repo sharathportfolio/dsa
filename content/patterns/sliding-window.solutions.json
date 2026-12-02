@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Reference implementation",
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "Maximum fixed-window sum for valid k in [1,n]. Maintain current sum by adding the entering item and subtracting the leaving one.",
+    "code": {
+      "JavaScript": "function maxWindow(a,k){\n  if(k<1||k>a.length) throw new RangeError('Invalid k');\n  let sum=0;\n  for(let i=0;i<k;i++) sum+=a[i];\n  let best=sum;\n  for(let i=k;i<a.length;i++){\n    sum+=a[i]-a[i-k]; best=Math.max(best,sum);\n  }\n  return best;\n}",
+      "TypeScript": "function maxWindow(a:number[],k:number):number{\n  if(k<1||k>a.length) throw new RangeError('Invalid k');\n  let sum=0;\n  for(let i=0;i<k;i++) sum+=a[i];\n  let best=sum;\n  for(let i=k;i<a.length;i++){\n    sum+=a[i]-a[i-k]; best=Math.max(best,sum);\n  }\n  return best;\n}",
+      "Python": "def max_window(a,k):\n    if k<1 or k>len(a): raise ValueError('Invalid k')\n    total=sum(a[i] for i in range(k)); best=total\n    for i in range(k,len(a)):\n        total+=a[i]-a[i-k]; best=max(best,total)\n    return best"
+    }
+  }
+]

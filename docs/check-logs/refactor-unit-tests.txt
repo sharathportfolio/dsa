@@ -1,0 +1,188 @@
+
+> recall-v3@3.0.0 test
+> node --test tests/unit.test.mjs
+
+TAP version 13
+# Subtest: unique categories and valid slugs
+ok 1 - unique categories and valid slugs
+  ---
+  duration_ms: 1.020835
+  type: 'test'
+  ...
+# Subtest: rank search prioritizes titles and supports multiword text
+ok 2 - rank search prioritizes titles and supports multiword text
+  ---
+  duration_ms: 0.280622
+  type: 'test'
+  ...
+# Subtest: Two Sum: Optimized
+ok 3 - Two Sum: Optimized
+  ---
+  duration_ms: 1.038682
+  type: 'test'
+  ...
+# Subtest: Two Sum: Brute force
+ok 4 - Two Sum: Brute force
+  ---
+  duration_ms: 0.610498
+  type: 'test'
+  ...
+# Subtest: Two Sum: Alternative: sort + two pointers
+ok 5 - Two Sum: Alternative: sort + two pointers
+  ---
+  duration_ms: 0.638891
+  type: 'test'
+  ...
+# Subtest: Merge lists: Optimized · LeetCode
+ok 6 - Merge lists: Optimized · LeetCode
+  ---
+  duration_ms: 1.241237
+  type: 'test'
+  ...
+# Subtest: Merge lists: Brute force
+ok 7 - Merge lists: Brute force
+  ---
+  duration_ms: 0.606822
+  type: 'test'
+  ...
+# Subtest: Merge lists: Alternative · recursive
+ok 8 - Merge lists: Alternative · recursive
+  ---
+  duration_ms: 1.397642
+  type: 'test'
+  ...
+# Subtest: Merge lists: Custom Node / LinkedList
+ok 9 - Merge lists: Custom Node / LinkedList
+  ---
+  duration_ms: 0.901156
+  type: 'test'
+  ...
+# Subtest: Reverse list: Optimized
+ok 10 - Reverse list: Optimized
+  ---
+  duration_ms: 0.679542
+  type: 'test'
+  ...
+# Subtest: Reverse list: Extra-space baseline
+ok 11 - Reverse list: Extra-space baseline
+  ---
+  duration_ms: 0.659702
+  type: 'test'
+  ...
+# Subtest: Binary search: Optimized
+ok 12 - Binary search: Optimized
+  ---
+  duration_ms: 0.496056
+  type: 'test'
+  ...
+# Subtest: Binary search: Brute force
+ok 13 - Binary search: Brute force
+  ---
+  duration_ms: 0.632802
+  type: 'test'
+  ...
+# Subtest: Parentheses: Optimized
+ok 14 - Parentheses: Optimized
+  ---
+  duration_ms: 0.522966
+  type: 'test'
+  ...
+# Subtest: Parentheses: Brute force
+ok 15 - Parentheses: Brute force
+  ---
+  duration_ms: 0.595055
+  type: 'test'
+  ...
+# Subtest: Substring: Optimized
+ok 16 - Substring: Optimized
+  ---
+  duration_ms: 0.547424
+  type: 'test'
+  ...
+# Subtest: Substring: Brute force
+ok 17 - Substring: Brute force
+  ---
+  duration_ms: 0.43223
+  type: 'test'
+  ...
+# Subtest: bubbleSort
+ok 18 - bubbleSort
+  ---
+  duration_ms: 0.713323
+  type: 'test'
+  ...
+# Subtest: selectionSort
+ok 19 - selectionSort
+  ---
+  duration_ms: 0.530488
+  type: 'test'
+  ...
+# Subtest: insertionSort
+ok 20 - insertionSort
+  ---
+  duration_ms: 0.619642
+  type: 'test'
+  ...
+# Subtest: LinkedList custom append and reversal
+ok 21 - LinkedList custom append and reversal
+  ---
+  duration_ms: 0.709347
+  type: 'test'
+  ...
+# Subtest: Queue FIFO and empty behavior
+ok 22 - Queue FIFO and empty behavior
+  ---
+  duration_ms: 0.566673
+  type: 'test'
+  ...
+# Subtest: DSU merges and recognizes existing components
+ok 23 - DSU merges and recognizes existing components
+  ---
+  duration_ms: 0.634555
+  type: 'test'
+  ...
+# Subtest: prefix sum and half-open query
+ok 24 - prefix sum and half-open query
+  ---
+  duration_ms: 0.779012
+  type: 'test'
+  ...
+# Subtest: fixed sliding window handles negative values
+ok 25 - fixed sliding window handles negative values
+  ---
+  duration_ms: 0.581174
+  type: 'test'
+  ...
+# Subtest: merge sort and empty input
+ok 26 - merge sort and empty input
+  ---
+  duration_ms: 1.45597
+  type: 'test'
+  ...
+# Subtest: BFS and DFS visit reachable vertices once
+ok 27 - BFS and DFS visit reachable vertices once
+  ---
+  duration_ms: 1.003399
+  type: 'test'
+  ...
+# Subtest: DP stairs recurrence
+ok 28 - DP stairs recurrence
+  ---
+  duration_ms: 0.497839
+  type: 'test'
+  ...
+# Subtest: all supplied JavaScript snippets parse
+ok 29 - all supplied JavaScript snippets parse
+  ---
+  duration_ms: 1.953909
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.178411

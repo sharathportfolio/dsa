@@ -1,0 +1,46 @@
+[
+  {
+    "label": "Optimized · LeetCode",
+    "time": "O(n+m)",
+    "space": "O(1)",
+    "explanation": "Use a dummy node and a tail. Attach the smaller current node, advance only its list, then attach the remaining suffix. ListNode is provided by LeetCode.",
+    "code": {
+      "JavaScript": "function mergeTwoLists(a, b) {\n  const dummy = new ListNode(0);\n  let tail = dummy;\n  while (a && b) {\n    if (a.val <= b.val) {\n      tail.next = a;\n      a = a.next;\n    } else {\n      tail.next = b;\n      b = b.next;\n    }\n    tail = tail.next;\n  }\n  tail.next = a || b;\n  return dummy.next;\n}",
+      "TypeScript": "function mergeTwoLists(a: ListNode | null, b: ListNode | null): ListNode | null {\n  const dummy = new ListNode(0);\n  let tail = dummy;\n  while (a && b) {\n    if (a.val <= b.val) {\n      tail.next = a;\n      a = a.next;\n    } else {\n      tail.next = b;\n      b = b.next;\n    }\n    tail = tail.next;\n  }\n  tail.next = a || b;\n  return dummy.next;\n}",
+      "Python": "class Solution:\n    def mergeTwoLists(self, a, b):\n        dummy = ListNode(0)\n        tail = dummy\n        while a and b:\n            if a.val <= b.val:\n                tail.next = a\n                a = a.next\n            else:\n                tail.next = b\n                b = b.next\n            tail = tail.next\n        tail.next = a or b\n        return dummy.next"
+    }
+  },
+  {
+    "label": "Brute force",
+    "time": "O(N log N), N=n+m",
+    "space": "O(N)",
+    "explanation": "Collect values, sort, and build a new list. This is a value-based baseline, not an in-place node-reuse solution.",
+    "code": {
+      "JavaScript": "function mergeTwoLists(a,b) {\n  const values=[];\n  for (let p=a; p; p=p.next) values.push(p.val);\n  for (let p=b; p; p=p.next) values.push(p.val);\n  values.sort((x,y)=>x-y);\n  const dummy=new ListNode(0);\n  let tail=dummy;\n  for(const value of values) {\n    tail.next=new ListNode(value);\n    tail=tail.next;\n  }\n  return dummy.next;\n}",
+      "TypeScript": "function mergeTwoLists(a: ListNode | null,b: ListNode | null): ListNode | null {\n  const values: number[]=[];\n  for (let p=a; p; p=p.next) values.push(p.val);\n  for (let p=b; p; p=p.next) values.push(p.val);\n  values.sort((x,y)=>x-y);\n  const dummy=new ListNode(0);\n  let tail=dummy;\n  for(const value of values) {\n    tail.next=new ListNode(value);\n    tail=tail.next;\n  }\n  return dummy.next;\n}",
+      "Python": "class Solution:\n    def mergeTwoLists(self, a, b):\n        values=[]\n        for node in (a,b):\n            while node:\n                values.append(node.val)\n                node=node.next\n        values.sort()\n        dummy=ListNode(0)\n        tail=dummy\n        for value in values:\n            tail.next=ListNode(value)\n            tail=tail.next\n        return dummy.next"
+    }
+  },
+  {
+    "label": "Alternative · recursive",
+    "time": "O(n+m)",
+    "space": "O(n+m) stack",
+    "explanation": "Choose the smaller head and recursively merge the remaining suffix. The stack can grow linearly.",
+    "code": {
+      "JavaScript": "function mergeTwoLists(a,b) {\n  if(!a) return b;\n  if(!b) return a;\n  if(a.val<=b.val){\n    a.next=mergeTwoLists(a.next,b);\n    return a;\n  }\n  b.next=mergeTwoLists(a,b.next);\n  return b;\n}",
+      "TypeScript": "function mergeTwoLists(a: ListNode | null,b: ListNode | null): ListNode | null {\n  if(!a) return b;\n  if(!b) return a;\n  if(a.val<=b.val){\n    a.next=mergeTwoLists(a.next,b);\n    return a;\n  }\n  b.next=mergeTwoLists(a,b.next);\n  return b;\n}",
+      "Python": "class Solution:\n    def mergeTwoLists(self,a,b):\n        if not a: return b\n        if not b: return a\n        if a.val<=b.val:\n            a.next=self.mergeTwoLists(a.next,b)\n            return a\n        b.next=self.mergeTwoLists(a,b.next)\n        return b"
+    }
+  },
+  {
+    "label": "Custom Node / LinkedList",
+    "time": "O(n+m)",
+    "space": "O(1)",
+    "explanation": "Pass head nodes rather than list wrappers. The custom class uses value instead of LeetCode val.",
+    "code": {
+      "JavaScript": "class Node { constructor(value) { this.value=value; this.next=null; } }\nclass LinkedList {\n  static mergeTwoLists(a, b) {\n    const dummy = new Node(0);\n    let tail = dummy;\n    while (a && b) {\n      if (a.value <= b.value) {\n        tail.next = a;\n        a = a.next;\n      } else {\n        tail.next = b;\n        b = b.next;\n      }\n      tail = tail.next;\n    }\n    tail.next = a || b;\n    return dummy.next;\n  }\n}",
+      "TypeScript": "class Node { next: Node | null=null; constructor(public value:number){} }\nclass LinkedList {\n  static mergeTwoLists(a: Node | null, b: Node | null): Node | null {\n    const dummy = new Node(0);\n    let tail = dummy;\n    while (a && b) {\n      if (a.value <= b.value) {\n        tail.next = a;\n        a = a.next;\n      } else {\n        tail.next = b;\n        b = b.next;\n      }\n      tail = tail.next;\n    }\n    tail.next = a || b;\n    return dummy.next;\n  }\n}",
+      "Python": "class Node:\n    def __init__(self,value):\n        self.value=value\n        self.next=None\nclass LinkedList:\n    @staticmethod\n    def merge_two_lists(a,b):\n        dummy=Node(0)\n        tail=dummy\n        while a and b:\n            if a.value<=b.value:\n                tail.next=a\n                a=a.next\n            else:\n                tail.next=b\n                b=b.next\n            tail=tail.next\n        tail.next=a or b\n        return dummy.next"
+    }
+  }
+]

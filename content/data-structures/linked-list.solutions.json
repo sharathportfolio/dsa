@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Custom implementation",
+    "time": "O(1) append; O(n) reverse",
+    "space": "O(1) auxiliary reverse",
+    "explanation": "Maintain a tail for append. Save the next node before changing its reference.",
+    "code": {
+      "JavaScript": "class Node {\n  constructor(value) { this.value = value; this.next = null; }\n}\nclass LinkedList {\n  constructor() { this.head = null; this.tail = null; }\n  push(value) {\n    const node = new Node(value);\n    if (this.tail) this.tail.next = node;\n    else this.head = node;\n    this.tail = node;\n  }\n  reverse() {\n    let prev = null, curr = this.head;\n    this.tail = this.head;\n    while (curr) {\n      const next = curr.next;\n      curr.next = prev;\n      prev = curr;\n      curr = next;\n    }\n    this.head = prev;\n  }\n  toArray() {\n    const values = [];\n    for (let n = this.head; n; n = n.next) values.push(n.value);\n    return values;\n  }\n}",
+      "TypeScript": "class ListNode {\n  next: ListNode | null = null;\n  constructor(public value: number) {}\n}\nclass LinkedList {\n  head: ListNode | null = null;\n  tail: ListNode | null = null;\n  push(value: number): void {\n    const node = new ListNode(value);\n    if (this.tail) this.tail.next = node;\n    else this.head = node;\n    this.tail = node;\n  }\n  reverse(): void {\n    let prev: ListNode | null = null, curr = this.head;\n    this.tail = this.head;\n    while (curr) {\n      const next = curr.next;\n      curr.next = prev;\n      prev = curr;\n      curr = next;\n    }\n    this.head = prev;\n  }\n  toArray(): number[] {\n    const values: number[] = [];\n    for (let n = this.head; n; n = n.next) values.push(n.value);\n    return values;\n  }\n}",
+      "Python": "class Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None\n\nclass LinkedList:\n    def __init__(self):\n        self.head = self.tail = None\n    def push(self, value):\n        node = Node(value)\n        if self.tail:\n            self.tail.next = node\n        else:\n            self.head = node\n        self.tail = node\n    def reverse(self):\n        prev, curr = None, self.head\n        self.tail = self.head\n        while curr:\n            nxt = curr.next\n            curr.next = prev\n            prev, curr = curr, nxt\n        self.head = prev\n    def to_list(self):\n        values, curr = [], self.head\n        while curr:\n            values.append(curr.value)\n            curr = curr.next\n        return values"
+    }
+  }
+]

@@ -1,0 +1,58 @@
+---
+title: "Valid Parentheses"
+description: "Check whether brackets are correctly nested and matched."
+summary: "Check whether brackets are correctly nested and matched."
+tags: ["Stack", "Strings"]
+updated: "2026-11-24"
+related: ["/data-structures/stack/"]
+difficulty: "Easy"
+number: 20
+sourceUrl: "https://leetcode.com/problems/valid-parentheses/"
+---
+
+## 01 · Problem statement
+
+Check whether brackets are correctly nested and matched.
+
+## 02 · Input and output
+
+```text
+Input: s = "({[]})"
+Output: true
+```
+
+## 03 · Constraints and edge cases
+
+- Input consists only of brackets.
+
+## 04 · Data structure
+
+Stack for last-in-first-out matching.
+
+## 05 · Solution approaches
+
+**Optimized:** Match closing brackets against the most recent opening bracket on a stack.
+
+**Brute force:** Repeatedly remove adjacent matching pairs until no change occurs. Valid input becomes empty.
+
+## 06 · Implementation
+
+<Solutions />
+
+## 07 · Complexity comparison
+
+| Approach | Time | Auxiliary space |
+| --- | --- | --- |
+| Optimized | O(n) | O(n) |
+| Brute force | O(n²) | O(n) |
+
+## 08 · Test cases
+
+| Input | Expected output | Purpose |
+| --- | --- | --- |
+| "()" | true | Simple |
+| "([)]" | false | Invalid nesting |
+
+## 09 · Key takeaway
+
+Match closing brackets against the most recent opening bracket on a stack.

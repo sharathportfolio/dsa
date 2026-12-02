@@ -1,0 +1,60 @@
+---
+title: "Reverse Linked List"
+description: "Reverse the references of a singly linked list."
+summary: "Reverse the references of a singly linked list."
+tags: ["Linked List"]
+updated: "2026-11-24"
+related: ["/data-structures/linked-list/", "/problems/merge-two-sorted-lists/"]
+difficulty: "Easy"
+number: 206
+sourceUrl: "https://leetcode.com/problems/reverse-linked-list/"
+---
+
+## 01 · Problem statement
+
+Reverse the references of a singly linked list.
+
+## 02 · Input and output
+
+```text
+Input: head = [1,2,3]
+Output: [3,2,1]
+```
+
+## 03 · Constraints and edge cases
+
+- Empty list allowed.
+- Preserve existing nodes.
+
+## 04 · Data structure
+
+Linked list and previous/current references.
+
+## 05 · Solution approaches
+
+**Optimized:** Save successor before reversing the current reference.
+
+**Extra-space baseline:** Store node references and reconnect them in reverse order.
+
+## 06 · Implementation
+
+<Solutions />
+
+## 07 · Complexity comparison
+
+| Approach | Time | Auxiliary space |
+| --- | --- | --- |
+| Optimized | O(n) | O(1) |
+| Extra-space baseline | O(n) | O(n) |
+
+## 08 · Test cases
+
+| Input | Expected output | Purpose |
+| --- | --- | --- |
+| [1,2,3] | [3,2,1] | Typical |
+| [] | [] | Empty |
+| [1] | [1] | Single node |
+
+## 09 · Key takeaway
+
+Save successor before reversing the current reference.

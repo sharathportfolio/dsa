@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Reference implementation",
+    "time": "O(1) amortized push",
+    "space": "O(n) storage",
+    "explanation": "Use the end of a dynamic array for insertion and removal. Empty pop returns undefined or None.",
+    "code": {
+      "JavaScript": "class Stack {\n  constructor(){this.items=[];}\n  push(x){this.items.push(x);}\n  pop(){return this.items.pop();}\n  peek(){return this.items[this.items.length-1];}\n}",
+      "TypeScript": "class Stack<T> {\n  private items:T[]=[];\n  push(x:T):void {this.items.push(x);}\n  pop():T|undefined {return this.items.pop();}\n  peek():T|undefined {return this.items[this.items.length-1];}\n}",
+      "Python": "class Stack:\n    def __init__(self): self.items=[]\n    def push(self,x): self.items.append(x)\n    def pop(self): return self.items.pop() if self.items else None\n    def peek(self): return self.items[-1] if self.items else None"
+    }
+  }
+]

@@ -1,0 +1,64 @@
+---
+title: "Two Sum"
+description: "Return indices of two distinct elements whose values add up to a target."
+summary: "Return indices of two distinct elements whose values add up to a target."
+tags: ["Arrays", "Hash Table"]
+updated: "2026-11-24"
+related: ["/data-structures/hash-table/", "/patterns/frequency-counter/"]
+difficulty: "Easy"
+number: 1
+sourceUrl: "https://leetcode.com/problems/two-sum/"
+---
+
+## 01 · Problem statement
+
+Return indices of two distinct elements whose values add up to a target.
+
+## 02 · Input and output
+
+```text
+Input: nums = [2,7,11,15], target = 9
+Output: [0,1]
+```
+
+## 03 · Constraints and edge cases
+
+- Exactly one answer assumed.
+- Do not reuse an index.
+- Duplicates and negative values allowed.
+
+## 04 · Data structure
+
+Hash map for expected constant-time complement lookup.
+
+## 05 · Solution approaches
+
+**Optimized:** Compute the complement and check previously seen indices before storing the current number.
+
+**Brute force:** Check each distinct pair of indices; return when the target is reached.
+
+**Alternative: sort + two pointers:** Sort value-index pairs, move inward based on the sum, and return original indices.
+
+## 06 · Implementation
+
+<Solutions />
+
+## 07 · Complexity comparison
+
+| Approach | Time | Auxiliary space |
+| --- | --- | --- |
+| Optimized | O(n) expected | O(n) |
+| Brute force | O(n²) | O(1) |
+| Alternative: sort + two pointers | O(n log n) | O(n) |
+
+## 08 · Test cases
+
+| Input | Expected output | Purpose |
+| --- | --- | --- |
+| [2,7,11,15], 9 | [0,1] | Typical |
+| [3,3], 6 | [0,1] | Duplicate values |
+| [-3,4,3,90], 0 | [0,2] | Negative values |
+
+## 09 · Key takeaway
+
+Compute the complement and check previously seen indices before storing the current number.

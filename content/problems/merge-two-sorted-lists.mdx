@@ -1,0 +1,67 @@
+---
+title: "Merge Two Sorted Lists"
+description: "Merge two sorted linked lists in non-decreasing order."
+summary: "Merge two sorted linked lists in non-decreasing order."
+tags: ["Linked List", "Two Pointers"]
+updated: "2026-11-24"
+related: ["/data-structures/linked-list/", "/problems/reverse-linked-list/"]
+difficulty: "Easy"
+number: 21
+sourceUrl: "https://leetcode.com/problems/merge-two-sorted-lists/"
+---
+
+## 01 · Problem statement
+
+Merge two sorted linked lists in non-decreasing order.
+
+## 02 · Input and output
+
+```text
+Input: list1 = [1,2,4], list2 = [1,3,4]
+Output: [1,1,2,3,4,4]
+```
+
+## 03 · Constraints and edge cases
+
+- Either list may be empty.
+- Lists are sorted.
+- Duplicate values allowed.
+
+## 04 · Data structure
+
+Linked list and dummy head simplify output construction.
+
+## 05 · Solution approaches
+
+**Optimized · LeetCode:** Use a dummy node and a tail. Attach the smaller current node, advance only its list, then attach the remaining suffix. ListNode is provided by LeetCode.
+
+**Brute force:** Collect values, sort, and build a new list. This is a value-based baseline, not an in-place node-reuse solution.
+
+**Alternative · recursive:** Choose the smaller head and recursively merge the remaining suffix. The stack can grow linearly.
+
+**Custom Node / LinkedList:** Pass head nodes rather than list wrappers. The custom class uses value instead of LeetCode val.
+
+## 06 · Implementation
+
+<Solutions />
+
+## 07 · Complexity comparison
+
+| Approach | Time | Auxiliary space |
+| --- | --- | --- |
+| Optimized · LeetCode | O(n+m) | O(1) |
+| Brute force | O(N log N), N=n+m | O(N) |
+| Alternative · recursive | O(n+m) | O(n+m) stack |
+| Custom Node / LinkedList | O(n+m) | O(1) |
+
+## 08 · Test cases
+
+| Input | Expected output | Purpose |
+| --- | --- | --- |
+| [1,2,4], [1,3,4] | [1,1,2,3,4,4] | Typical |
+| [], [] | [] | Both empty |
+| [], [0] | [0] | One empty |
+
+## 09 · Key takeaway
+
+Use a dummy node and a tail. Attach the smaller current node, advance only its list, then attach the remaining suffix. ListNode is provided by LeetCode.

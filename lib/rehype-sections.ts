@@ -1,0 +1,3 @@
+// HAST transform: retain the original heading (and slug) in native details/summary.
+type HastNode={type:string;tagName?:string;properties?:Record<string,unknown>;children?:HastNode[]};
+export default function rehypeSections(){return (tree:HastNode)=>{const output:HastNode[]=[];let section:HastNode[]|null=null;const finish=()=>{if(section){const [heading,...body]=section;output.push({type:'element',tagName:'details',properties:{open:true,className:['article-section']},children:[{type:'element',tagName:'summary',properties:{},children:[heading]},...body]});section=null}};for(const child of tree.children||[]){if(child.type==='element'&&child.tagName==='h2'){finish();section=[child]}else if(section)section.push(child);else output.push(child)}finish();tree.children=output}}

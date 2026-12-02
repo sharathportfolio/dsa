@@ -1,0 +1,35 @@
+[
+  {
+    "label": "Optimized",
+    "time": "O(n) expected",
+    "space": "O(n)",
+    "explanation": "Compute the complement and check previously seen indices before storing the current number.",
+    "code": {
+      "JavaScript": "function twoSum(nums, target) {\n  const seen = new Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) return [seen.get(need), i];\n    seen.set(nums[i], i);\n  }\n  return [];\n}",
+      "TypeScript": "function twoSum(nums: number[], target: number): number[] {\n  const seen = new Map<number, number>();\n  for (let i = 0; i < nums.length; i++) {\n    const index = seen.get(target - nums[i]);\n    if (index !== undefined) return [index, i];\n    seen.set(nums[i], i);\n  }\n  return [];\n}",
+      "Python": "class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        seen = {}\n        for i, num in enumerate(nums):\n            need = target - num\n            if need in seen:\n                return [seen[need], i]\n            seen[num] = i\n        return []"
+    }
+  },
+  {
+    "label": "Brute force",
+    "time": "O(n²)",
+    "space": "O(1)",
+    "explanation": "Check each distinct pair of indices; return when the target is reached.",
+    "code": {
+      "JavaScript": "function twoSum(nums, target) {\n  for (let i = 0; i < nums.length; i++)\n    for (let j = i + 1; j < nums.length; j++)\n      if (nums[i] + nums[j] === target) return [i, j];\n  return [];\n}",
+      "TypeScript": "function twoSum(nums: number[], target: number): number[] {\n  for (let i = 0; i < nums.length; i++)\n    for (let j = i + 1; j < nums.length; j++)\n      if (nums[i] + nums[j] === target) return [i, j];\n  return [];\n}",
+      "Python": "class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        for i in range(len(nums)):\n            for j in range(i + 1, len(nums)):\n                if nums[i] + nums[j] == target:\n                    return [i, j]\n        return []"
+    }
+  },
+  {
+    "label": "Alternative: sort + two pointers",
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "explanation": "Sort value-index pairs, move inward based on the sum, and return original indices.",
+    "code": {
+      "JavaScript": "function twoSum(nums, target) {\n  const pairs = nums.map((v,i) => [v,i]).sort((a,b)=>a[0]-b[0]);\n  let l=0, r=pairs.length-1;\n  while(l<r){\n    const sum=pairs[l][0]+pairs[r][0];\n    if(sum===target) return [pairs[l][1],pairs[r][1]];\n    if(sum<target) l++; else r--;\n  }\n  return [];\n}",
+      "TypeScript": "function twoSum(nums: number[], target: number): number[] {\n  const pairs = nums.map((v,i) => [v,i]).sort((a,b)=>a[0]-b[0]);\n  let l=0, r=pairs.length-1;\n  while(l<r){\n    const sum=pairs[l][0]+pairs[r][0];\n    if(sum===target) return [pairs[l][1],pairs[r][1]];\n    if(sum<target) l++; else r--;\n  }\n  return [];\n}",
+      "Python": "class Solution:\n    def twoSum(self, nums: list[int], target: int) -> list[int]:\n        pairs = sorted((v,i) for i,v in enumerate(nums))\n        l,r = 0,len(pairs)-1\n        while l<r:\n            total=pairs[l][0]+pairs[r][0]\n            if total==target: return [pairs[l][1],pairs[r][1]]\n            if total<target: l+=1\n            else: r-=1\n        return []"
+    }
+  }
+]

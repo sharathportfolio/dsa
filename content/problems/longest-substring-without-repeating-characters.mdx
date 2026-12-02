@@ -1,0 +1,60 @@
+---
+title: "Longest Substring Without Repeating Characters"
+description: "Find the length of the longest contiguous substring containing unique characters."
+summary: "Find the length of the longest contiguous substring containing unique characters."
+tags: ["Sliding Window", "Strings", "Hash Table"]
+updated: "2026-11-24"
+related: ["/patterns/sliding-window/", "/problems/two-sum/"]
+difficulty: "Medium"
+number: 3
+sourceUrl: "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+---
+
+## 01 · Problem statement
+
+Find the length of the longest contiguous substring containing unique characters.
+
+## 02 · Input and output
+
+```text
+Input: s = "abcabcbb"
+Output: 3
+```
+
+## 03 · Constraints and edge cases
+
+- Empty input returns zero.
+- Substring must be contiguous.
+
+## 04 · Data structure
+
+Hash set and moving window.
+
+## 05 · Solution approaches
+
+**Optimized:** Maintain a window of unique characters. Each pointer advances at most n times.
+
+**Brute force:** Start a fresh scan from each position until a duplicate appears.
+
+## 06 · Implementation
+
+<Solutions />
+
+## 07 · Complexity comparison
+
+| Approach | Time | Auxiliary space |
+| --- | --- | --- |
+| Optimized | O(n) expected | O(min(n, alphabet size)) |
+| Brute force | O(n²) expected | O(n) |
+
+## 08 · Test cases
+
+| Input | Expected output | Purpose |
+| --- | --- | --- |
+| "abcabcbb" | 3 | Typical |
+| "" | 0 | Empty |
+| "bbbbb" | 1 | Repeated |
+
+## 09 · Key takeaway
+
+Maintain a window of unique characters. Each pointer advances at most n times.

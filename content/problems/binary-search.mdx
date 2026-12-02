@@ -1,0 +1,59 @@
+---
+title: "Binary Search"
+description: "Find target in a sorted array, otherwise return -1."
+summary: "Find target in a sorted array, otherwise return -1."
+tags: ["Binary Search", "Arrays"]
+updated: "2026-11-24"
+related: ["/algorithms/binary-search/"]
+difficulty: "Easy"
+number: 704
+sourceUrl: "https://leetcode.com/problems/binary-search/"
+---
+
+## 01 · Problem statement
+
+Find target in a sorted array, otherwise return -1.
+
+## 02 · Input and output
+
+```text
+Input: [-1,0,3,5,9,12], target=9
+Output: 4
+```
+
+## 03 · Constraints and edge cases
+
+- Sorted ascending.
+- Distinct values in the standard problem.
+
+## 04 · Data structure
+
+Array with direct indexed access.
+
+## 05 · Solution approaches
+
+**Optimized:** Maintain inclusive bounds and discard half the interval per comparison.
+
+**Brute force:** Scan indices sequentially until a match is found.
+
+## 06 · Implementation
+
+<Solutions />
+
+## 07 · Complexity comparison
+
+| Approach | Time | Auxiliary space |
+| --- | --- | --- |
+| Optimized | O(log n) | O(1) |
+| Brute force | O(n) | O(1) |
+
+## 08 · Test cases
+
+| Input | Expected output | Purpose |
+| --- | --- | --- |
+| [-1,0,3,5,9,12],9 | 4 | Found |
+| [1,3,5],2 | -1 | Missing |
+
+## 09 · Key takeaway
+
+Maintain inclusive bounds and discard half the interval per comparison.

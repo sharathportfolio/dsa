@@ -1,0 +1,3 @@
+import {BookOpen,GraduationCap,Layers,Zap,Workflow,CodeXml,MessagesSquare,Home,Search,FileText,ChevronRight,ChevronDown,Menu,PanelLeft,Maximize,ArrowUp,Copy,Download,Printer,X,ArrowRight,Table,GitCompare} from 'lucide-react';
+const icons={book:BookOpen,graduation:GraduationCap,layers:Layers,bolt:Zap,workflow:Workflow,code:CodeXml,messages:MessagesSquare,home:Home,search:Search,file:FileText,right:ChevronRight,down:ChevronDown,menu:Menu,panel:PanelLeft,focus:Maximize,up:ArrowUp,copy:Copy,download:Download,print:Printer,x:X,arrow:ArrowRight,table:Table,compare:GitCompare};
+export function Glyph({name,size=17}:{name:string;size?:number}){const Icon=icons[name as keyof typeof icons]||FileText;return <Icon size={size} aria-hidden="true"/>}

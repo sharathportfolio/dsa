@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Reference implementation",
+    "time": "O(n) expected",
+    "space": "O(k)",
+    "explanation": "Count each value using a dictionary; k is the number of distinct values.",
+    "code": {
+      "JavaScript": "function frequency(values) {\n  const counts = new Map();\n  for (const value of values) counts.set(value,(counts.get(value) ?? 0)+1);\n  return counts;\n}",
+      "TypeScript": "function frequency(values: number[]): Map<number,number> {\n  const counts = new Map<number,number>();\n  for (const value of values) counts.set(value,(counts.get(value) ?? 0)+1);\n  return counts;\n}",
+      "Python": "def frequency(values):\n    counts = {}\n    for value in values:\n        counts[value] = counts.get(value, 0) + 1\n    return counts"
+    }
+  }
+]

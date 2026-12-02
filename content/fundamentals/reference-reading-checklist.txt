@@ -1,0 +1,14 @@
+---
+title: "Reference Reading Checklist"
+description: "Plain-text reference example demonstrating TXT support."
+summary: "Plain-text reference example demonstrating TXT support."
+tags: ["reference-reading-checklist"]
+updated: "2026-11-24"
+related: []
+---
+
+Understand the definition.
+Identify assumptions.
+Explain time and auxiliary space.
+Review a concrete example.
+Check edge cases.

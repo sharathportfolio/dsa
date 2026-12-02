@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Reference implementation",
+    "time": "O(V+E)",
+    "space": "O(V)",
+    "explanation": "Adjacency list with numeric vertex IDs. Mark visited when adding to the queue; an increasing array index avoids shifting.",
+    "code": {
+      "JavaScript": "function bfs(graph,start){\n  const seen=new Set([start]), queue=[start], order=[];\n  for(let i=0;i<queue.length;i++){\n    const v=queue[i]; order.push(v);\n    for(const u of graph[v]||[]) if(!seen.has(u)){\n      seen.add(u); queue.push(u);\n    }\n  }\n  return order;\n}",
+      "TypeScript": "function bfs(graph:number[][],start:number):number[]{\n  const seen=new Set([start]), queue=[start], order:number[]=[];\n  for(let i=0;i<queue.length;i++){\n    const v=queue[i]; order.push(v);\n    for(const u of graph[v]||[]) if(!seen.has(u)){\n      seen.add(u); queue.push(u);\n    }\n  }\n  return order;\n}",
+      "Python": "from collections import deque\n\ndef bfs(graph,start):\n    seen={start}; queue=deque([start]); order=[]\n    while queue:\n        v=queue.popleft(); order.append(v)\n        for u in graph[v]:\n            if u not in seen:\n                seen.add(u); queue.append(u)\n    return order"
+    }
+  }
+]

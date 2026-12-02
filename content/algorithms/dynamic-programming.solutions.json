@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Reference implementation",
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "Climbing stairs: the number of ways to reach step i equals ways(i-1)+ways(i-2). Assumes nonnegative n; use large integer types for large outputs.",
+    "code": {
+      "JavaScript": "function climbStairs(n){\n  let a=1,b=1;\n  for(let i=2;i<=n;i++){[a,b]=[b,a+b];}\n  return b;\n}",
+      "TypeScript": "function climbStairs(n:number):number{\n  let a=1,b=1;\n  for(let i=2;i<=n;i++){[a,b]=[b,a+b];}\n  return b;\n}",
+      "Python": "def climb_stairs(n):\n    a=b=1\n    for i in range(2,n+1): a,b=b,a+b\n    return b"
+    }
+  }
+]

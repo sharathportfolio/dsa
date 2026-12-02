@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Brute force",
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "Scan indices sequentially until a match is found.",
+    "code": {
+      "JavaScript": "function search(nums,target) {\n  for(let i=0;i<nums.length;i++) if(nums[i]===target) return i;\n  return -1;\n}",
+      "TypeScript": "function search(nums:number[],target:number):number {\n  for(let i=0;i<nums.length;i++) if(nums[i]===target) return i;\n  return -1;\n}",
+      "Python": "class Solution:\n    def search(self,nums,target):\n        for i,n in enumerate(nums):\n            if n==target: return i\n        return -1"
+    }
+  }
+]

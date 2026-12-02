@@ -1,0 +1,2 @@
+37 TypeScript/TSX files checked for syntax and local imports.
+PASS: syntax and local import resolution. Not a full typecheck.

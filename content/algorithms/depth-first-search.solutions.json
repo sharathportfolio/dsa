@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Reference implementation",
+    "time": "O(V+E)",
+    "space": "O(V)",
+    "explanation": "Stack-based depth-oriented traversal of reachable vertices. Mark when pushed to avoid duplicates. Use recursion with active-state tracking for directed cycle detection.",
+    "code": {
+      "JavaScript": "function dfs(graph,start){\n  const seen=new Set([start]), order=[], stack=[start];\n  while(stack.length){\n    const v=stack.pop(); order.push(v);\n    for(const u of graph[v]||[]) if(!seen.has(u)){\n      seen.add(u); stack.push(u);\n    }\n  }\n  return order;\n}",
+      "TypeScript": "function dfs(graph:number[][],start:number):number[]{\n  const seen=new Set([start]), order:number[]=[], stack=[start];\n  while(stack.length){\n    const v=stack.pop()!; order.push(v);\n    for(const u of graph[v]||[]) if(!seen.has(u)){\n      seen.add(u); stack.push(u);\n    }\n  }\n  return order;\n}",
+      "Python": "def dfs(graph,start):\n    seen={start}; stack=[start]; order=[]\n    while stack:\n        v=stack.pop(); order.append(v)\n        for u in graph[v]:\n            if u not in seen:\n                seen.add(u); stack.append(u)\n    return order"
+    }
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Reference implementation",
+    "time": "O(n) build; O(1) query",
+    "space": "O(n)",
+    "explanation": "Store an initial zero. For valid half-open bounds [l,r), subtract prefix[l] from prefix[r].",
+    "code": {
+      "JavaScript": "function prefixSums(a){\n  const p=[0];\n  for(const x of a) p.push(p[p.length-1]+x);\n  return p;\n}\nfunction rangeSum(p,l,r){return p[r]-p[l];}",
+      "TypeScript": "function prefixSums(a:number[]):number[]{\n  const p=[0];\n  for(const x of a) p.push(p[p.length-1]+x);\n  return p;\n}\nfunction rangeSum(p:number[],l:number,r:number):number{return p[r]-p[l];}",
+      "Python": "def prefix_sums(a):\n    p=[0]\n    for x in a: p.append(p[-1]+x)\n    return p\n\ndef range_sum(p,l,r): return p[r]-p[l]"
+    }
+  }
+]

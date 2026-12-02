@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Reference implementation",
+    "time": "O(n log n)",
+    "space": "O(n) peak auxiliary",
+    "explanation": "Merge halves using indices. Choosing the left value on equality preserves stability.",
+    "code": {
+      "JavaScript": "function mergeSort(a){\n  if(a.length<=1) return a.slice();\n  const mid=Math.floor(a.length/2);\n  const left=mergeSort(a.slice(0,mid)), right=mergeSort(a.slice(mid));\n  const out=[]; let i=0,j=0;\n  while(i<left.length&&j<right.length){\n    if(left[i]<=right[j]) out.push(left[i++]); else out.push(right[j++]);\n  }\n  return out.concat(left.slice(i),right.slice(j));\n}",
+      "TypeScript": "function mergeSort(a:number[]):number[]{\n  if(a.length<=1) return a.slice();\n  const mid=Math.floor(a.length/2);\n  const left=mergeSort(a.slice(0,mid)), right=mergeSort(a.slice(mid));\n  const out:number[]=[]; let i=0,j=0;\n  while(i<left.length&&j<right.length){\n    if(left[i]<=right[j]) out.push(left[i++]); else out.push(right[j++]);\n  }\n  return out.concat(left.slice(i),right.slice(j));\n}",
+      "Python": "def merge_sort(a):\n    if len(a)<=1: return a[:]\n    mid=len(a)//2\n    left,right=merge_sort(a[:mid]),merge_sort(a[mid:])\n    out=[]; i=j=0\n    while i<len(left) and j<len(right):\n        if left[i]<=right[j]: out.append(left[i]); i+=1\n        else: out.append(right[j]); j+=1\n    return out+left[i:]+right[j:]"
+    }
+  }
+]

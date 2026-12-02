@@ -1,0 +1,3 @@
+Illustrative starter source (not user notes)
+Linked list: nodes with value and next.
+Search O(n), insert at head O(1). Save next when reversing.

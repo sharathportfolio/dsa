@@ -1,0 +1,13 @@
+[
+  {
+    "label": "Reference implementation",
+    "time": "O(n)",
+    "space": "O(1)",
+    "explanation": "Sorted array pair sum. Increase the left pointer for a too-small sum and decrease right for a too-large sum.",
+    "code": {
+      "JavaScript": "function pairSum(a,target){\n  let l=0,r=a.length-1;\n  while(l<r){\n    const sum=a[l]+a[r];\n    if(sum===target) return [l,r];\n    if(sum<target) l++; else r--;\n  }\n  return [];\n}",
+      "TypeScript": "function pairSum(a:number[],target:number):number[]{\n  let l=0,r=a.length-1;\n  while(l<r){\n    const sum=a[l]+a[r];\n    if(sum===target) return [l,r];\n    if(sum<target) l++; else r--;\n  }\n  return [];\n}",
+      "Python": "def pair_sum(a,target):\n    l,r=0,len(a)-1\n    while l<r:\n        total=a[l]+a[r]\n        if total==target: return [l,r]\n        if total<target: l+=1\n        else: r-=1\n    return []"
+    }
+  }
+]
